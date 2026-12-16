@@ -1,16 +1,64 @@
-# React + Vite
+# YOUMI
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+### Food Delivery & Restaurant Management Ecosystem
 
-Currently, two official plugins are available:
+**Your food. Your city. Your platform.**
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+Youmi is an integrated food-delivery and restaurant-management platform designed to connect customers, restaurants, kitchen teams and delivery riders through one unified ecosystem.
 
-## React Compiler
+Originally conceived as a restaurant management solution, Youmi has evolved into an independent platform with a broader vision: simplifying food ordering, empowering local restaurants and transforming delivery operations.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+🌐 **Website:** https://youmi.food  
+📍 **Market:** Morocco · MENA  
+🚀 **Status:** MVP Ready
 
-## Expanding the ESLint configuration
+---
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## The Ecosystem
+
+Youmi brings together every major part of the food-delivery experience through a collection of interconnected applications.
+
+### Applications
+
+| Platform | Description |
+|---|---|
+| **Youmi Food** | Customer experience for discovering restaurants, browsing menus and placing orders. |
+| **Youmi Rider** | Delivery operations, order assignments and rider management. |
+| **Youmi Kitchen** | Kitchen operations, incoming orders and preparation workflows. |
+| **Youmi Partners** | Restaurant management, menus and business operations. |
+| **Youmi Admin** | Centralized platform administration and management. |
+| **Youmi Cashier** | Point-of-sale and cashier operations. |
+| **Youmi Waiter** | Restaurant floor and waiter management. |
+| **Youmi Ops** | Operational coordination and monitoring. |
+
+Additional platform components support restaurant menus, customer interfaces, landing pages, status monitoring and shared functionality.
+
+---
+
+## Our Vision
+
+Youmi aims to create a connected ecosystem where customers, restaurants and delivery partners can operate seamlessly.
+
+Our vision is built around three principles:
+
+- **Convenience:** Making food ordering simple and accessible.
+- **Empowerment:** Providing restaurants with tools to manage and grow their businesses.
+- **Connectivity:** Bringing customers, kitchens and delivery partners together through integrated technology.
+
+---
+
+## Built for Morocco. Designed for MENA.
+
+Youmi begins with Morocco, with ambitions to expand into the wider Middle East and North Africa region.
+
+We believe local restaurants deserve modern technology, delivery partners deserve better operational tools, and customers deserve a reliable ordering experience.
+
+---
+
+## YOUMI
+
+**Your food. Your city. Your platform.**
+
+🌐 https://youmi.food
+
+*An independent food-delivery and restaurant-management platform.*
