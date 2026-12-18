@@ -1,4 +1,4 @@
-project_id = "gk-api"
+project_id = "youmi-api"
 
 [api]
 enabled = true
@@ -24,7 +24,7 @@ enable_signup = false
 enable_signup = true
 enable_confirmations = false
 
-[functions.gk-api]
+[functions.youmi-api]
 verify_jwt = false
 
 # Hosted Paris project (oxqfnhnxdnwnftduikkh). Local [auth] stays on localhost.

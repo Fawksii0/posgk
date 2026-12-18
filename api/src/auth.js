@@ -148,7 +148,7 @@ export async function refresh(c) {
     fail(401, "invalid_refresh_token", "Session expirée. Veuillez vous reconnecter.");
   }
   const authUser = result.data.user;
-  const role = authUser.user_metadata?.gk_role || null;
+  const role = authUser.user_metadata?.youmi_role || null;
   const user = await profileForAuthUser(c.env, authUser, role, "");
   return supabaseLogin(result.data, user);
 }
@@ -169,7 +169,7 @@ export async function clientSignup(c) {
   await c.env.DB.setContext({ actorId: null, actorRole: "anonymous", branchId: null });
   if (taken) fail(409, "account_exists", "Un compte existe déjà avec cet e-mail ou ce numéro.");
 
-  const created = await createAuthUser(c.env, { email, password, metadata: { gk_role: "client" } });
+  const created = await createAuthUser(c.env, { email, password, metadata: { youmi_role: "client" } });
   try {
     const login = await authRequest(c.env, "token?grant_type=password", { email, password });
     if (!login.ok || !login.data.user) fail(502, "auth_unavailable", "Création du compte impossible. Réessayez.");
@@ -231,7 +231,7 @@ export async function staffLogin(c) {
   if (left) tooMany(left);
   const result = await authRequest(c.env, "token?grant_type=password", { email, password });
   if (!result.ok || !result.data.user) { await recordFail(c.env, keys); BAD(); }
-  const role = result.data.user.user_metadata?.gk_role || null;
+  const role = result.data.user.user_metadata?.youmi_role || null;
   const user = await profileForAuthUser(c.env, result.data.user, role, "");
   if (!["cashier", "chef", "waiter", "manager", "admin"].includes(user.role)) { await recordFail(c.env, keys); BAD(); }
   await clearFails(c.env, keys);

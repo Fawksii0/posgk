@@ -19,7 +19,7 @@ async function chatOrder(c) {
 
 export async function courierContact(env, row) {
   if (!isLive(row)) return null;
-  const r = await first(env, "SELECT name, phone FROM gk_order_courier(?)", row.id);
+  const r = await first(env, "SELECT name, phone FROM youmi_order_courier(?)", row.id);
   return r ? { name: firstName(r.name), phone: r.phone || null } : null;
 }
 

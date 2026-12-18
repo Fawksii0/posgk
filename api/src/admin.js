@@ -267,7 +267,7 @@ export async function userCreate(c) {
   const password = str(c.body.password, { max: 100, trim: false, field: "Mot de passe" });
   validateNewSecret(role, password);
   if (await first(c.env, "SELECT id FROM users WHERE email = ?", email)) fail(409, "duplicate", "Cet e-mail est déjà utilisé.");
-  const authUser = await createAuthUser(c.env, { email, password, metadata: { gk_role: role } });
+  const authUser = await createAuthUser(c.env, { email, password, metadata: { youmi_role: role } });
   const id = randomId("u_");
   try {
     await run(c.env, "INSERT INTO users (id, auth_user_id, role, name, email, active, must_change, created_at, created_by) VALUES (?,?,?,?,?,1,1,?,?)", id, authUser.id, role, name, email, now(), c.user.id);
@@ -299,7 +299,7 @@ export async function userUpdate(c) {
     mc = 1;
     tv++;
   }
-  if (role !== cur.role) authChanges.user_metadata = { gk_role: role };
+  if (role !== cur.role) authChanges.user_metadata = { youmi_role: role };
   if (Object.keys(authChanges).length) await updateAuthUser(c.env, cur.auth_user_id, authChanges);
   if (!active && cur.active) tv++;
   if (role !== cur.role) tv++;

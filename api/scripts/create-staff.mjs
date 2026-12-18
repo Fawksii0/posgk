@@ -3,9 +3,9 @@ import { randomUUID } from "node:crypto";
 import { prompt } from "./prompt.mjs";
 
 const env = process.env;
-const dbUrl = env.GK_DATABASE_URL || env.SUPABASE_DB_URL;
+const dbUrl = env.YOUMI_DATABASE_URL || env.SUPABASE_DB_URL;
 if (!dbUrl || !env.SUPABASE_URL || !env.SUPABASE_SERVICE_ROLE_KEY) {
-  throw new Error("Set GK_DATABASE_URL, SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY in the private environment.");
+  throw new Error("Set YOUMI_DATABASE_URL, SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY in the private environment.");
 }
 const db = postgres(dbUrl, { max: 1, prepare: false });
 const ask = (text, options) => prompt(text, options);
@@ -13,8 +13,8 @@ const quoteSafeEmail = (value) => String(value || "").trim().toLowerCase();
 
 async function runAsAdmin(action) {
   return await db.begin(async (tx) => {
-    await tx.unsafe("SET LOCAL ROLE gk_api");
-    await tx`SELECT set_config('gk.actor_id', '', true), set_config('gk.actor_role', 'admin', true), set_config('gk.branch_id', '', true)`;
+    await tx.unsafe("SET LOCAL ROLE youmi_api");
+    await tx`SELECT set_config('youmi.actor_id', '', true), set_config('youmi.actor_role', 'admin', true), set_config('youmi.branch_id', '', true)`;
     return await action(tx);
   });
 }
@@ -30,7 +30,7 @@ try {
 
   let branchId = null;
   if (role === "manager") {
-    branchId = (await ask("Branch id (gk-food or gk-shawarma-crispy): ")).trim();
+    branchId = (await ask("Branch id (youmi-food or youmi-shawarma-crispy): ")).trim();
     const [branch] = await db`SELECT id FROM public.branches WHERE id = ${branchId} AND active = 1`;
     if (!branch) throw new Error("Choose an active branch.");
   }
@@ -47,7 +47,7 @@ try {
   const authResponse = await fetch(`${env.SUPABASE_URL.replace(/\/+$/, "")}/auth/v1/admin/users`, {
     method: "POST",
     headers: { "Content-Type": "application/json", apikey: env.SUPABASE_SERVICE_ROLE_KEY, Authorization: `Bearer ${env.SUPABASE_SERVICE_ROLE_KEY}` },
-    body: JSON.stringify({ email, password, email_confirm: true, user_metadata: { gk_role: role } })
+    body: JSON.stringify({ email, password, email_confirm: true, user_metadata: { youmi_role: role } })
   });
   const authUser = await authResponse.json().catch(() => ({}));
   if (!authResponse.ok || !authUser.id) throw new Error("Supabase Auth account creation failed.");

@@ -1,6 +1,6 @@
-# NewUI/UX - POSGK Design Lab 🎨
+# NewUI/UX - YOUMI Design Lab 🎨
 
-This folder is your **design experimentation space** for testing and iterating on new UI/UX designs for POSGK (Restaurant POS System).
+This folder is your **design experimentation space** for testing and iterating on new UI/UX designs for YOUMI (Restaurant POS System).
 
 ## 📁 Folder Structure
 

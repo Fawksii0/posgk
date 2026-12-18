@@ -536,7 +536,7 @@ function App() {
         <div className="header-content">
           <div className="header-left">
             <div className="brand-header">
-              <img src="/gk-emblem.png" alt="G&K emblem" className="app-logo" />
+              <img src="/youmi-emblem.png" alt="Youmi emblem" className="app-logo" />
               <span className="header-version-badge">BETA</span>
             </div>
             <span className={`sync-badge ${syncStatus}`}>

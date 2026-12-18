@@ -19,57 +19,57 @@ CREATE INDEX IF NOT EXISTS waiter_calls_branch_idx ON public.waiter_calls(branch
 
 DROP TRIGGER IF EXISTS waiter_calls_branch_guard ON public.waiter_calls;
 CREATE TRIGGER waiter_calls_branch_guard BEFORE INSERT OR UPDATE OF branch_id ON public.waiter_calls
-FOR EACH ROW EXECUTE FUNCTION public.gk_assign_branch();
+FOR EACH ROW EXECUTE FUNCTION public.youmi_assign_branch();
 
 ALTER TABLE public.waiter_calls ENABLE ROW LEVEL SECURITY;
 
 DROP POLICY IF EXISTS waiter_calls_scope ON public.waiter_calls;
-CREATE POLICY waiter_calls_scope ON public.waiter_calls FOR ALL TO gk_api
+CREATE POLICY waiter_calls_scope ON public.waiter_calls FOR ALL TO youmi_api
 USING (
-  branch_id = public.gk_branch_id()
+  branch_id = public.youmi_branch_id()
   AND (
-    public.gk_actor_role() IN ('dinein', 'cashier', 'chef', 'waiter', 'manager', 'admin', 'owner')
+    public.youmi_actor_role() IN ('dinein', 'cashier', 'chef', 'waiter', 'manager', 'admin', 'owner')
   )
 )
 WITH CHECK (
-  branch_id = public.gk_branch_id()
+  branch_id = public.youmi_branch_id()
   AND (
-    public.gk_actor_role() IN ('dinein', 'cashier', 'chef', 'waiter', 'manager', 'admin', 'owner')
+    public.youmi_actor_role() IN ('dinein', 'cashier', 'chef', 'waiter', 'manager', 'admin', 'owner')
   )
 );
 
 DROP POLICY IF EXISTS orders_branch_scope ON public.orders;
-CREATE POLICY orders_branch_scope ON public.orders FOR ALL TO gk_api
+CREATE POLICY orders_branch_scope ON public.orders FOR ALL TO youmi_api
 USING (
-  branch_id = public.gk_branch_id()
+  branch_id = public.youmi_branch_id()
   AND (
-    public.gk_actor_role() IN ('cashier', 'chef', 'waiter', 'manager', 'admin', 'owner')
-    OR (public.gk_actor_role() = 'client' AND client_id = public.gk_actor_id())
-    OR (public.gk_actor_role() = 'courier' AND (courier_id = public.gk_actor_id() OR offered_to = public.gk_actor_id()))
-    OR (public.gk_actor_role() = 'dinein' AND mode = 'dinein')
+    public.youmi_actor_role() IN ('cashier', 'chef', 'waiter', 'manager', 'admin', 'owner')
+    OR (public.youmi_actor_role() = 'client' AND client_id = public.youmi_actor_id())
+    OR (public.youmi_actor_role() = 'courier' AND (courier_id = public.youmi_actor_id() OR offered_to = public.youmi_actor_id()))
+    OR (public.youmi_actor_role() = 'dinein' AND mode = 'dinein')
   )
 )
 WITH CHECK (
-  branch_id = public.gk_branch_id()
+  branch_id = public.youmi_branch_id()
   AND (
-    public.gk_actor_role() IN ('cashier', 'chef', 'waiter', 'manager', 'admin', 'owner')
-    OR (public.gk_actor_role() = 'client' AND client_id = public.gk_actor_id())
-    OR public.gk_actor_role() = 'courier'
-    OR (public.gk_actor_role() = 'dinein' AND mode = 'dinein' AND client_id IS NULL)
+    public.youmi_actor_role() IN ('cashier', 'chef', 'waiter', 'manager', 'admin', 'owner')
+    OR (public.youmi_actor_role() = 'client' AND client_id = public.youmi_actor_id())
+    OR public.youmi_actor_role() = 'courier'
+    OR (public.youmi_actor_role() = 'dinein' AND mode = 'dinein' AND client_id IS NULL)
   )
 );
 
 DROP POLICY IF EXISTS order_counters_branch_scope ON public.order_counters;
-CREATE POLICY order_counters_branch_scope ON public.order_counters FOR ALL TO gk_api
-USING (branch_id = public.gk_branch_id() AND public.gk_actor_role() IN ('dinein', 'client', 'cashier', 'chef', 'waiter', 'manager', 'admin', 'owner'))
-WITH CHECK (branch_id = public.gk_branch_id() AND public.gk_actor_role() IN ('dinein', 'client', 'admin', 'owner', 'manager', 'cashier'));
+CREATE POLICY order_counters_branch_scope ON public.order_counters FOR ALL TO youmi_api
+USING (branch_id = public.youmi_branch_id() AND public.youmi_actor_role() IN ('dinein', 'client', 'cashier', 'chef', 'waiter', 'manager', 'admin', 'owner'))
+WITH CHECK (branch_id = public.youmi_branch_id() AND public.youmi_actor_role() IN ('dinein', 'client', 'admin', 'owner', 'manager', 'cashier'));
 
 DROP POLICY IF EXISTS notifications_insert ON public.notifications;
-CREATE POLICY notifications_insert ON public.notifications FOR INSERT TO gk_api
-WITH CHECK (branch_id = public.gk_branch_id() AND public.gk_actor_role() IN ('dinein', 'client', 'courier', 'cashier', 'chef', 'waiter', 'manager', 'admin', 'owner'));
+CREATE POLICY notifications_insert ON public.notifications FOR INSERT TO youmi_api
+WITH CHECK (branch_id = public.youmi_branch_id() AND public.youmi_actor_role() IN ('dinein', 'client', 'courier', 'cashier', 'chef', 'waiter', 'manager', 'admin', 'owner'));
 
 DROP POLICY IF EXISTS audit_insert ON public.audit_log;
-CREATE POLICY audit_insert ON public.audit_log FOR INSERT TO gk_api
-WITH CHECK (branch_id = public.gk_branch_id() AND public.gk_actor_role() IN ('dinein', 'client', 'courier', 'cashier', 'chef', 'waiter', 'manager', 'admin', 'owner'));
+CREATE POLICY audit_insert ON public.audit_log FOR INSERT TO youmi_api
+WITH CHECK (branch_id = public.youmi_branch_id() AND public.youmi_actor_role() IN ('dinein', 'client', 'courier', 'cashier', 'chef', 'waiter', 'manager', 'admin', 'owner'));
 
-GRANT SELECT, INSERT, UPDATE, DELETE ON public.waiter_calls TO gk_api;
+GRANT SELECT, INSERT, UPDATE, DELETE ON public.waiter_calls TO youmi_api;

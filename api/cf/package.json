@@ -1,5 +1,5 @@
 {
-  "name": "gk-api-cf",
+  "name": "youmi-api-cf",
   "private": true,
   "type": "module",
   "dependencies": {

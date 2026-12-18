@@ -1,0 +1,12 @@
+{
+  "name": "Youmi Menu",
+  "short_name": "Youmi Menu",
+  "description": "Menu sur place Youmi Food",
+  "lang": "fr",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f6f5f1",
+  "theme_color": "#e3a81f"
+}

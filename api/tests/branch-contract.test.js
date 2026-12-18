@@ -9,8 +9,8 @@ import { numberedParameters } from "../src/postgres-sql.js";
 globalThis.crypto ||= webcrypto;
 
 const branches = [
-  { id: "gk-food", slug: "gk-food", name: "G&K Food", cuisine: "Main cuisine", address: "", active: 1 },
-  { id: "gk-shawarma-crispy", slug: "gk-shawarma-crispy", name: "G&K Shawarma & Crispy", cuisine: "Shawarma & Crispy", address: "", active: 1 }
+  { id: "youmi-food", slug: "youmi-food", name: "Youmi Food", cuisine: "Main cuisine", address: "", active: 1 },
+  { id: "youmi-shawarma-crispy", slug: "youmi-shawarma-crispy", name: "Youmi Shawarma & Crispy", cuisine: "Shawarma & Crispy", address: "", active: 1 }
 ];
 
 function mockDb(user = null) {
@@ -47,7 +47,7 @@ async function signedInRequest(user, url, branchId) {
   const iat = Math.floor(Date.now() / 1000);
   const token = await signToken(env, { sub: user.id, role: user.role, tv: user.token_version, iat, exp: iat + 3600 });
   const headers = new Headers({ Authorization: `Bearer ${token}` });
-  if (branchId) headers.set("X-GK-Branch", branchId);
+  if (branchId) headers.set("X-Youmi-Branch", branchId);
   const response = await app.fetch(new Request(`https://api.test${url}`, { headers }), env);
   return { response, env };
 }
@@ -58,7 +58,7 @@ test("GET /health reports the API and a live branch query", async () => {
   assert.equal(response.status, 200);
   const body = await response.json();
   assert.equal(body.ok, true);
-  assert.equal(body.service, "gk-api");
+  assert.equal(body.service, "youmi-api");
   assert.equal(body.database, "up");
   assert.equal(body.branches, 2);
   assert.equal(body.menuItems, 62);
@@ -148,7 +148,7 @@ test("delivery order derives its ring, fee, and destination from GPS coordinates
               zone_id: values[14], zone_name: values[15], address: values[16], address_label: values[17], note: values[18],
               delivery_code: values[19], eta_min: values[20], prep_minutes: values[21], promised_at: values[22],
               dispatch_state: "none", history: values[23], created_at: values[24], updated_at: values[25],
-              dest_lat: values[26], dest_lng: values[27], branch_id: "gk-food"
+              dest_lat: values[26], dest_lng: values[27], branch_id: "youmi-food"
             };
           }
           return { success: true };
@@ -163,7 +163,7 @@ test("delivery order derives its ring, fee, and destination from GPS coordinates
   const token = await signToken(env, { sub: client.id, role: client.role, tv: 0, iat, exp: iat + 3600 });
   const response = await app.fetch(new Request("https://api.test/api/orders", {
     method: "POST",
-    headers: { Authorization: `Bearer ${token}`, "Content-Type": "application/json", "X-GK-Branch": "gk-food" },
+    headers: { Authorization: `Bearer ${token}`, "Content-Type": "application/json", "X-Youmi-Branch": "youmi-food" },
     body: JSON.stringify({
       mode: "delivery", items: [{ id: "pizza", qty: 1, size: "", extras: [] }], payment: "cash",
       address: { street: "Position GPS", label: "GPS", lat: 33.7895, lng: -7.1597 }
@@ -178,7 +178,7 @@ test("delivery order derives its ring, fee, and destination from GPS coordinates
   assert.equal(order.dest_lng, -7.1597);
 });
 
-test("branch-scoped public menu calls require an active X-GK-Branch", async () => {
+test("branch-scoped public menu calls require an active X-Youmi-Branch", async () => {
   const env = { ALLOWED_ORIGINS: "", DB: mockDb() };
   const response = await app.fetch(new Request("https://api.test/api/menu"), env);
   assert.equal(response.status, 400);
@@ -188,7 +188,7 @@ test("branch-scoped public menu calls require an active X-GK-Branch", async () =
 test("public settings expose safe OPS mode defaults", async () => {
   const env = { ALLOWED_ORIGINS: "", DB: mockDb() };
   const response = await app.fetch(new Request("https://api.test/api/settings/public", {
-    headers: { "X-GK-Branch": "gk-food" }
+    headers: { "X-Youmi-Branch": "youmi-food" }
   }), env);
   assert.equal(response.status, 200);
   const { settings } = await response.json();
@@ -199,7 +199,7 @@ test("public settings expose safe OPS mode defaults", async () => {
 test("a client can cancel only their own pending order", async () => {
   const client = { id: "client-cancel", role: "client", token_version: 0, active: 1, blocked: 0, branch_id: null, name: "Client" };
   let order = {
-    id: "order-cancel", seq: 42, client_id: client.id, branch_id: "gk-food", mode: "delivery",
+    id: "order-cancel", seq: 42, client_id: client.id, branch_id: "youmi-food", mode: "delivery",
     status: "pending", history: "[]", items: "[]", total: 50, created_at: Date.now(), updated_at: Date.now()
   };
   const db = {
@@ -231,7 +231,7 @@ test("a client can cancel only their own pending order", async () => {
   const token = await signToken(env, { sub: client.id, role: client.role, tv: 0, iat, exp: iat + 3600 });
   const response = await app.fetch(new Request(`https://api.test/api/orders/${order.id}/cancel`, {
     method: "POST",
-    headers: { Authorization: `Bearer ${token}`, "Content-Type": "application/json", "X-GK-Branch": "gk-food" },
+    headers: { Authorization: `Bearer ${token}`, "Content-Type": "application/json", "X-Youmi-Branch": "youmi-food" },
     body: JSON.stringify({ reason: "Client request" })
   }), env);
   assert.equal(response.status, 200);
@@ -248,26 +248,26 @@ test("push public key is public but subscriptions require authentication", async
   assert.equal((await keyResponse.json()).publicKey, "public-test-key");
 
   const subscribeResponse = await app.fetch(new Request("https://api.test/api/push/subscribe", {
-    method: "POST", headers: { "Content-Type": "application/json", "X-GK-Branch": "gk-food" },
+    method: "POST", headers: { "Content-Type": "application/json", "X-Youmi-Branch": "youmi-food" },
     body: JSON.stringify({ endpoint: "https://push.example/subscription", keys: { p256dh: "x".repeat(30), auth: "x".repeat(12) } })
   }), env);
   assert.equal(subscribeResponse.status, 401);
 });
 
 test("branch-bound staff cannot switch branches with a request header", async () => {
-  const user = { id: "staff-1", role: "manager", token_version: 0, active: 1, blocked: 0, branch_id: "gk-food", name: "Manager" };
-  const { response } = await signedInRequest(user, "/api/me", "gk-shawarma-crispy");
+  const user = { id: "staff-1", role: "manager", token_version: 0, active: 1, blocked: 0, branch_id: "youmi-food", name: "Manager" };
+  const { response } = await signedInRequest(user, "/api/me", "youmi-shawarma-crispy");
   assert.equal(response.status, 403);
   assert.equal((await response.json()).error.code, "branch_forbidden");
 });
 
 test("global admin profile includes the selected branch name", async () => {
   const user = { id: "admin-1", role: "admin", token_version: 0, active: 1, blocked: 0, branch_id: null, name: "Platform admin" };
-  const { response } = await signedInRequest(user, "/api/me", "gk-shawarma-crispy");
+  const { response } = await signedInRequest(user, "/api/me", "youmi-shawarma-crispy");
   assert.equal(response.status, 200);
   const body = await response.json();
-  assert.equal(body.user.branchId, "gk-shawarma-crispy");
-  assert.equal(body.user.branchName, "G&K Shawarma & Crispy");
+  assert.equal(body.user.branchId, "youmi-shawarma-crispy");
+  assert.equal(body.user.branchName, "Youmi Shawarma & Crispy");
 });
 
 test("global admins must select a branch for branch-scoped operations", async () => {
@@ -311,11 +311,11 @@ test("client sign-in by phone resolves the e-mail and returns a session; wrong p
 test("Supabase refresh returns the access token, rotated refresh token and branch identity", async (t) => {
   const user = {
     id: "staff-2", auth_user_id: "auth-staff-2", role: "manager", token_version: 0,
-    active: 1, blocked: 0, branch_id: "gk-food", name: "Branch manager"
+    active: 1, blocked: 0, branch_id: "youmi-food", name: "Branch manager"
   };
   t.mock.method(globalThis, "fetch", async () => new Response(JSON.stringify({
     access_token: "new-access", refresh_token: "rotated-refresh",
-    user: { id: "auth-staff-2", user_metadata: { gk_role: "manager" } }
+    user: { id: "auth-staff-2", user_metadata: { youmi_role: "manager" } }
   }), { status: 200, headers: { "Content-Type": "application/json" } }));
   const env = {
     SUPABASE_URL: "https://project.supabase.co", SUPABASE_ANON_KEY: "public-anon",
@@ -329,8 +329,8 @@ test("Supabase refresh returns the access token, rotated refresh token and branc
   const body = await response.json();
   assert.equal(body.token, "new-access");
   assert.equal(body.refreshToken, "rotated-refresh");
-  assert.equal(body.user.branchId, "gk-food");
-  assert.equal(body.user.branchName, "G&K Food");
+  assert.equal(body.user.branchId, "youmi-food");
+  assert.equal(body.user.branchName, "Youmi Food");
 });
 
 test("waiters act on dine-in tickets; chefs stay on kitchen orders", () => {
@@ -350,7 +350,7 @@ test("OPS console is restricted to platform administrators", () => {
 test("waiter POS publishes and settles a dine-in table", async () => {
   const waiter = {
     id: "waiter-pos", role: "waiter", token_version: 0, active: 1, blocked: 0,
-    branch_id: "gk-food", name: "Waiter POS"
+    branch_id: "youmi-food", name: "Waiter POS"
   };
   let storedOrder = null;
   let settled = false;
@@ -402,7 +402,7 @@ test("waiter POS publishes and settles a dine-in table", async () => {
               zone_id: null, zone_name: "", address: values[7], address_label: values[8], table_no: values[9],
               note: values[10], delivery_code: values[11], eta_min: values[12], prep_minutes: values[13],
               promised_at: values[14], dispatch_state: "none", history: values[15], created_at: values[16],
-              updated_at: values[17], cash_settled: 0, branch_id: "gk-food"
+              updated_at: values[17], cash_settled: 0, branch_id: "youmi-food"
             };
           }
           if (sql.startsWith("UPDATE orders SET cash_settled = 1")) {
@@ -419,7 +419,7 @@ test("waiter POS publishes and settles a dine-in table", async () => {
   const env = { SESSION_SECRET: "test-session-secret", ALLOWED_ORIGINS: "", DB: db };
   const iat = Math.floor(Date.now() / 1000);
   const token = await signToken(env, { sub: waiter.id, role: waiter.role, tv: 0, iat, exp: iat + 3600 });
-  const headers = { Authorization: `Bearer ${token}`, "Content-Type": "application/json", "X-GK-Branch": "gk-food" };
+  const headers = { Authorization: `Bearer ${token}`, "Content-Type": "application/json", "X-Youmi-Branch": "youmi-food" };
 
   const publish = await app.fetch(new Request("https://api.test/api/pos/orders", {
     method: "POST", headers,
@@ -444,7 +444,7 @@ test("public dine-in order lookup requires the table number and stays on that br
   const order = {
     id: "112345678", seq: 1042, mode: "dinein", status: "preparing", table_no: 4,
     items: "[]", history: "[]", prep_minutes: 15, promised_at: Date.now() + 15 * 60000,
-    accepted_at: Date.now(), created_at: Date.now(), updated_at: Date.now(), branch_id: "gk-food"
+    accepted_at: Date.now(), created_at: Date.now(), updated_at: Date.now(), branch_id: "youmi-food"
   };
   const db = mockDb();
   const baseFirst = db.prepare.bind(db);
@@ -458,7 +458,7 @@ test("public dine-in order lookup requires the table number and stays on that br
     return query;
   };
   const env = { ALLOWED_ORIGINS: "http://localhost:8800", DB: db };
-  const headers = { "X-GK-Branch": "gk-food" };
+  const headers = { "X-Youmi-Branch": "youmi-food" };
   const ok = await app.fetch(new Request("https://api.test/api/dinein/orders/112345678?table=4", { headers }), env);
   assert.equal(ok.status, 200);
   assert.equal((await ok.json()).order.status, "preparing");

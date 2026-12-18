@@ -1,6 +1,6 @@
 -- Instant staff alerts: Postgres NOTIFY on new/updated tickets and waiter calls.
 
-CREATE OR REPLACE FUNCTION public.gk_live_notify()
+CREATE OR REPLACE FUNCTION public.youmi_live_notify()
 RETURNS trigger
 LANGUAGE plpgsql
 AS $$
@@ -30,7 +30,7 @@ BEGIN
     'status', row_status,
     'branch_id', row_branch
   )::text;
-  PERFORM pg_notify('gk_live', payload);
+  PERFORM pg_notify('youmi_live', payload);
   RETURN COALESCE(NEW, OLD);
 END;
 $$;
@@ -38,9 +38,9 @@ $$;
 DROP TRIGGER IF EXISTS orders_live_notify ON public.orders;
 CREATE TRIGGER orders_live_notify
 AFTER INSERT OR UPDATE ON public.orders
-FOR EACH ROW EXECUTE FUNCTION public.gk_live_notify();
+FOR EACH ROW EXECUTE FUNCTION public.youmi_live_notify();
 
 DROP TRIGGER IF EXISTS waiter_calls_live_notify ON public.waiter_calls;
 CREATE TRIGGER waiter_calls_live_notify
 AFTER INSERT OR UPDATE ON public.waiter_calls
-FOR EACH ROW EXECUTE FUNCTION public.gk_live_notify();
+FOR EACH ROW EXECUTE FUNCTION public.youmi_live_notify();

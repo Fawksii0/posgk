@@ -1,4 +1,4 @@
-# POSGK POS System - Beta Deployment Ready
+# YOUMI POS System - Beta Deployment Ready
 
 **Deployment Date:** May 29, 2026  
 **Version:** 0.0.0-beta.1  
@@ -8,7 +8,7 @@
 
 ## Executive Summary
 
-The POSGK Point-of-Sale system is ready for beta deployment. All critical features have been implemented, code quality checks pass, and the production build is optimized. This document outlines the system status, deployment checklist, and beta testing guidelines.
+The YOUMI Point-of-Sale system is ready for beta deployment. All critical features have been implemented, code quality checks pass, and the production build is optimized. This document outlines the system status, deployment checklist, and beta testing guidelines.
 
 ---
 

@@ -2,13 +2,13 @@ import { readFile } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 import postgres from "postgres";
 
-if (!process.env.GK_DATABASE_URL) throw new Error("GK_DATABASE_URL is required.");
+if (!process.env.YOUMI_DATABASE_URL) throw new Error("YOUMI_DATABASE_URL is required.");
 
 const names = [
   "20261028150000_push_subscriptions.sql",
   "20261029110000_owner_audit_policy.sql"
 ];
-const db = postgres(process.env.GK_DATABASE_URL, { max: 1 });
+const db = postgres(process.env.YOUMI_DATABASE_URL, { max: 1 });
 try {
   for (const name of names) {
     const url = new URL(`../supabase/migrations/${name}`, import.meta.url);

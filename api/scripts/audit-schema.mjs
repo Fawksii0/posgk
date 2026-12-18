@@ -1,8 +1,8 @@
 import postgres from "postgres";
 
-if (!process.env.GK_DATABASE_URL) throw new Error("GK_DATABASE_URL is required.");
+if (!process.env.YOUMI_DATABASE_URL) throw new Error("YOUMI_DATABASE_URL is required.");
 
-const db = postgres(process.env.GK_DATABASE_URL, { max: 1 });
+const db = postgres(process.env.YOUMI_DATABASE_URL, { max: 1 });
 try {
   const rows = await db.unsafe(
     "SELECT column_name FROM information_schema.columns WHERE table_schema = 'public' AND table_name = 'push_subscriptions' ORDER BY ordinal_position"

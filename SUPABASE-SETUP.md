@@ -2,7 +2,7 @@
 
 ## Overview
 
-Your POSGK POS app now supports Supabase cloud synchronization for:
+Your YOUMI POS app now supports Supabase cloud synchronization for:
 - ✅ Real-time order syncing across devices
 - ✅ User account management (signup, login, role assignment)
 - ✅ Automatic fallback to localStorage if offline
@@ -103,7 +103,7 @@ If Supabase goes offline:
 
 ### Manager Assignment Flow
 
-1. Manager logs in (demo: manager@gk.com / manager123)
+1. Manager logs in (demo: manager@youmi.com / manager123)
 2. Goes to **Manager Portal → Users**
 3. Searches for user
 4. Assigns role (Waiter, Cashier, Manager)
@@ -122,9 +122,9 @@ If Supabase goes offline:
 These bypass role assignment and work immediately:
 
 ```
-Manager:  manager@gk.com / manager123
-Cashier:  cashier@gk.com / cashier123
-Waiter:   waiter@gk.com / waiter123
+Manager:  manager@youmi.com / manager123
+Cashier:  cashier@youmi.com / cashier123
+Waiter:   waiter@youmi.com / waiter123
 ```
 
 ---

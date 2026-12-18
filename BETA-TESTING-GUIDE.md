@@ -1,8 +1,8 @@
-# POSGK POS - Beta Testing Quick Start Guide
+# YOUMI POS - Beta Testing Quick Start Guide
 
-## 🎯 What is POSGK?
+## 🎯 What is YOUMI?
 
-POSGK is a modern Point-of-Sale (POS) system designed for restaurants. It provides separate interfaces for Waiters, Cashiers, and Managers to manage orders, process payments, and track sales.
+YOUMI is a modern Point-of-Sale (POS) system designed for restaurants. It provides separate interfaces for Waiters, Cashiers, and Managers to manage orders, process payments, and track sales.
 
 **Status:** Beta Phase 1 - Ready for testing  
 **Build Date:** May 29, 2026
@@ -15,7 +15,7 @@ POSGK is a modern Point-of-Sale (POS) system designed for restaurants. It provid
 
 #### 1. Install Dependencies
 ```bash
-cd "c:\Users\admin\Desktop\POSGK"
+cd "c:\Users\admin\Desktop\YOUMI"
 npm install
 ```
 
@@ -314,7 +314,7 @@ Your testing helps us know if the app is ready when:
 
 ## 🎯 Thank You for Testing!
 
-Your feedback is crucial for making POSGK a great POS system. 
+Your feedback is crucial for making YOUMI a great POS system. 
 
 **Testing Tips:**
 - Take your time - explore all features

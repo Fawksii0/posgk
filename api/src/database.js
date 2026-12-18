@@ -27,7 +27,7 @@ function poolOptions() {
     max_lifetime: 60 * 20,
     connect_timeout: 10,
     ssl: "require",
-    connection: { application_name: "gk-api" }
+    connection: { application_name: "youmi-api" }
   };
 }
 
@@ -43,11 +43,11 @@ export function createDatabase(connectionString) {
     prepare: false
   });
 
-  const applyContext = (sql, context) => sql.unsafe("SET LOCAL ROLE gk_api").then(() => sql`
+  const applyContext = (sql, context) => sql.unsafe("SET LOCAL ROLE youmi_api").then(() => sql`
     SELECT
-      set_config('gk.actor_id', ${context.actorId || ""}, true),
-      set_config('gk.actor_role', ${context.actorRole || "anonymous"}, true),
-      set_config('gk.branch_id', ${context.branchId || ""}, true)
+      set_config('youmi.actor_id', ${context.actorId || ""}, true),
+      set_config('youmi.actor_role', ${context.actorRole || "anonymous"}, true),
+      set_config('youmi.branch_id', ${context.branchId || ""}, true)
   `);
 
   const forRequest = () => {
@@ -172,9 +172,9 @@ export function createDatabase(connectionString) {
           const end = settle;
           settle = null;
           if (commit) end.resolve();
-          else end.reject(Object.assign(new Error("rollback"), { code: "gk_rollback" }));
+          else end.reject(Object.assign(new Error("rollback"), { code: "youmi_rollback" }));
           await Promise.resolve(pending).catch((error) => {
-            if (!commit || error?.code === "gk_rollback") return;
+            if (!commit || error?.code === "youmi_rollback") return;
             throw error;
           });
         });

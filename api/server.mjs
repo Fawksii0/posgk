@@ -4,7 +4,7 @@ import { pipeline } from "node:stream/promises";
 import app from "./src/index.js";
 import { createDatabase } from "./src/database.js";
 
-const required = ["GK_DATABASE_URL", "SUPABASE_URL", "SUPABASE_ANON_KEY", "SUPABASE_SERVICE_ROLE_KEY", "SESSION_SECRET", "OWNER_DOOR_KEY", "DISPATCH_SECRET"];
+const required = ["YOUMI_DATABASE_URL", "SUPABASE_URL", "SUPABASE_ANON_KEY", "SUPABASE_SERVICE_ROLE_KEY", "SESSION_SECRET", "OWNER_DOOR_KEY", "DISPATCH_SECRET"];
 const missing = required.filter((name) => !process.env[name]);
 if (missing.length) {
   console.error("Missing env:", missing.join(", "));
@@ -12,7 +12,7 @@ if (missing.length) {
 }
 
 const port = Number(process.env.PORT) || 8080;
-const database = createDatabase(process.env.GK_DATABASE_URL);
+const database = createDatabase(process.env.YOUMI_DATABASE_URL);
 const runtime = process.env.FLY_REGION ? `fly-${process.env.FLY_REGION}` : "node";
 
 function envForRequest() {
@@ -27,7 +27,7 @@ function envForRequest() {
     VAPID_PRIVATE_KEY: process.env.VAPID_PRIVATE_KEY || "",
     VAPID_SUBJECT: process.env.VAPID_SUBJECT || "mailto:hello@gkfood.store",
     ALLOWED_ORIGINS: process.env.ALLOWED_ORIGINS || "",
-    GK_API_RUNTIME: runtime,
+    YOUMI_API_RUNTIME: runtime,
     DB: database.forRequest()
   };
 }
@@ -74,7 +74,7 @@ server.requestTimeout = 120000;
 server.maxHeadersCount = 50;
 
 server.listen(port, "0.0.0.0", () => {
-  console.log(`gk-api ${runtime} listening on ${port}`);
+  console.log(`youmi-api ${runtime} listening on ${port}`);
 });
 
 for (const signal of ["SIGINT", "SIGTERM"]) {

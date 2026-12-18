@@ -5,16 +5,16 @@ import { prompt } from "./prompt.mjs";
 
 globalThis.crypto ||= webcrypto;
 const env = process.env;
-const dbUrl = env.GK_DATABASE_URL || env.SUPABASE_DB_URL;
+const dbUrl = env.YOUMI_DATABASE_URL || env.SUPABASE_DB_URL;
 if (!dbUrl || !env.OWNER_DOOR_KEY) {
-  throw new Error("Set GK_DATABASE_URL and OWNER_DOOR_KEY in the private environment before bootstrapping the owner.");
+  throw new Error("Set YOUMI_DATABASE_URL and OWNER_DOOR_KEY in the private environment before bootstrapping the owner.");
 }
 const db = postgres(dbUrl, { max: 1, prepare: false });
 
 async function runAsAdmin(action) {
   return await db.begin(async (tx) => {
-    await tx.unsafe("SET LOCAL ROLE gk_api");
-    await tx`SELECT set_config('gk.actor_id', '', true), set_config('gk.actor_role', 'admin', true), set_config('gk.branch_id', '', true)`;
+    await tx.unsafe("SET LOCAL ROLE youmi_api");
+    await tx`SELECT set_config('youmi.actor_id', '', true), set_config('youmi.actor_role', 'admin', true), set_config('youmi.branch_id', '', true)`;
     return await action(tx);
   });
 }

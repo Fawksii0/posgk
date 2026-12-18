@@ -87,7 +87,7 @@ export async function sendPush(env, { audience, userId = null, title, text = "",
       await webpush.sendNotification({
         endpoint: row.endpoint,
         keys: { p256dh: row.p256dh, auth: row.auth }
-      }, JSON.stringify({ title: title || "G&K Food", text: String(text || "").slice(0, 180), orderId, url }), {
+      }, JSON.stringify({ title: title || "Youmi Food", text: String(text || "").slice(0, 180), orderId, url }), {
         TTL: 120,
         urgency: "high"
       });

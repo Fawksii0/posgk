@@ -8,11 +8,11 @@ export function createDatabase(connectionString) {
     connect_timeout: 10
   });
   const contextQueries = (tx, context) => [
-    tx.unsafe("SET LOCAL ROLE gk_api"),
+    tx.unsafe("SET LOCAL ROLE youmi_api"),
     tx`SELECT
-      set_config('gk.actor_id', ${context.actorId || ""}, true),
-      set_config('gk.actor_role', ${context.actorRole || "anonymous"}, true),
-      set_config('gk.branch_id', ${context.branchId || ""}, true)`
+      set_config('youmi.actor_id', ${context.actorId || ""}, true),
+      set_config('youmi.actor_role', ${context.actorRole || "anonymous"}, true),
+      set_config('youmi.branch_id', ${context.branchId || ""}, true)`
   ];
   const execute = async (statement, context) => {
     const results = await client.begin((tx) => [

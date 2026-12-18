@@ -615,7 +615,7 @@ export async function liveWait(c) {
   if (typeof c.env.DB.waitNotify === "function") {
     const deadline = Date.now() + 12000;
     while (Date.now() < deadline && !signal?.aborted) {
-      const payload = await c.env.DB.waitNotify("gk_live", Math.max(80, deadline - Date.now()), signal);
+      const payload = await c.env.DB.waitNotify("youmi_live", Math.max(80, deadline - Date.now()), signal);
       if (signal?.aborted) break;
       if (!payload || notifyMatches(kind, payload)) break;
     }

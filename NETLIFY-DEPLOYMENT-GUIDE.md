@@ -1,4 +1,4 @@
-# Deploy POSGK to Netlify via GitHub - Step by Step
+# Deploy YOUMI to Netlify via GitHub - Step by Step
 
 ## ✅ Status: Git Repository Ready
 Your code has been committed and is ready to push to GitHub.
@@ -14,7 +14,7 @@ Your code has been committed and is ready to push to GitHub.
 
 ### 1b. Create New Repository
 1. Go to [github.com/new](https://github.com/new)
-2. **Repository name:** `posgk` (or any name you prefer)
+2. **Repository name:** `youmi` (or any name you prefer)
 3. **Description:** "Point-of-Sale System for Restaurants"
 4. **Public** (so Netlify can access it)
 5. ❌ DO NOT initialize with README (we have files already)
@@ -24,7 +24,7 @@ Your code has been committed and is ready to push to GitHub.
 ```
 …or push an existing repository from the command line
 
-git remote add origin https://github.com/YOUR_USERNAME/posgk.git
+git remote add origin https://github.com/YOUR_USERNAME/youmi.git
 git branch -M main
 git push -u origin main
 ```
@@ -39,10 +39,10 @@ git push -u origin main
 Replace `YOUR_USERNAME` with your actual GitHub username:
 
 ```bash
-cd "c:\Users\admin\Desktop\POSGK"
+cd "c:\Users\admin\Desktop\YOUMI"
 
 # Add GitHub as your remote repository
-git remote add origin https://github.com/YOUR_USERNAME/posgk.git
+git remote add origin https://github.com/YOUR_USERNAME/youmi.git
 
 # Rename branch to main
 git branch -M main
@@ -57,7 +57,7 @@ git push -u origin main
 - [Create token here if needed](https://github.com/settings/tokens)
 
 ### After Push:
-✅ Your code is now on GitHub at: `https://github.com/YOUR_USERNAME/posgk`
+✅ Your code is now on GitHub at: `https://github.com/YOUR_USERNAME/youmi`
 
 ---
 
@@ -73,7 +73,7 @@ git push -u origin main
 ### 3b. Deploy from GitHub
 1. Click **"New site from Git"** or **"Create a new site"**
 2. Choose **"GitHub"** as your Git provider
-3. Search for **"posgk"** repository
+3. Search for **"youmi"** repository
 4. Click to select it
 
 ### 3c. Configure Build Settings
@@ -99,7 +99,7 @@ Publish directory:      dist
 
 After deployment, Netlify gives you a URL like:
 ```
-https://posgk-abc123.netlify.app
+https://youmi-abc123.netlify.app
 ```
 
 **That's your live app!** 🎯
@@ -108,7 +108,7 @@ https://posgk-abc123.netlify.app
 
 ## 🔧 Custom Domain (Optional)
 
-Want a nice domain like `posgk.restaurant.com`?
+Want a nice domain like `youmi.restaurant.com`?
 
 1. In Netlify dashboard, go to **"Site settings"**
 2. Click **"Domain management"**
@@ -228,7 +228,7 @@ Each push = automatic redeploy! 🚀
 
 **Ready? Let's go live! 🚀**
 
-**Follow the steps above, and you'll have your POSGK app running on the internet in under 15 minutes!**
+**Follow the steps above, and you'll have your YOUMI app running on the internet in under 15 minutes!**
 
 ---
 
@@ -236,7 +236,7 @@ Each push = automatic redeploy! 🚀
 
 ```bash
 # Step 2: Push to GitHub (copy from your GitHub repo page)
-git remote add origin https://github.com/YOUR_USERNAME/posgk.git
+git remote add origin https://github.com/YOUR_USERNAME/youmi.git
 git branch -M main
 git push -u origin main
 

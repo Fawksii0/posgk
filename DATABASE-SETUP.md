@@ -1,4 +1,4 @@
-# POSGK Database Sync Setup
+# YOUMI Database Sync Setup
 
 This app supports localStorage fallback and Supabase cloud sync.
 

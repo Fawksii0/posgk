@@ -36,9 +36,9 @@ const ManagerPortal = ({ orders, waiters, tables, onLogout, categories, menuItem
   };
   
   const demoAccounts = [
-    { id: 'demo-manager', name: 'Manager', email: 'manager@gk.com', role: 'manager', status: 'active' },
-    { id: 'demo-cashier', name: 'Cashier', email: 'cashier@gk.com', role: 'cashier', status: 'active' },
-    { id: 'demo-waiter', name: 'Alex', email: 'waiter@gk.com', role: 'waiter', status: 'active' },
+    { id: 'demo-manager', name: 'Manager', email: 'manager@youmi.com', role: 'manager', status: 'active' },
+    { id: 'demo-cashier', name: 'Cashier', email: 'cashier@youmi.com', role: 'cashier', status: 'active' },
+    { id: 'demo-waiter', name: 'Alex', email: 'waiter@youmi.com', role: 'waiter', status: 'active' },
   ];
 
   const mergeWithDemoAccounts = (baseUsers) => {

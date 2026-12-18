@@ -42,17 +42,17 @@ const LoginScreen = ({ onLogin, onBackToLanding }) => {
     }
 
     // Check demo accounts
-    if (loginEmail === 'manager@gk.com' && loginPassword === 'manager123') {
+    if (loginEmail === 'manager@youmi.com' && loginPassword === 'manager123') {
       onLogin({ role: 'manager', name: 'Manager' });
       return;
     }
 
-    if (loginEmail === 'cashier@gk.com' && loginPassword === 'cashier123') {
+    if (loginEmail === 'cashier@youmi.com' && loginPassword === 'cashier123') {
       onLogin({ role: 'cashier', name: 'Cashier' });
       return;
     }
 
-    if (loginEmail === 'waiter@gk.com' && loginPassword === 'waiter123') {
+    if (loginEmail === 'waiter@youmi.com' && loginPassword === 'waiter123') {
       onLogin({ role: 'waiter', name: 'Alex' });
       return;
     }
@@ -243,7 +243,7 @@ const LoginScreen = ({ onLogin, onBackToLanding }) => {
             <div className="brand-copy">
               <div className="brand-logo-display">
                 <span className="version-badge">BETA</span>
-                <img src="/gk-emblem.png" alt="G&K emblem" className="brand-copy-logo" />
+                <img src="/youmi-emblem.png" alt="Youmi emblem" className="brand-copy-logo" />
               </div>
               <h2>Point of Sale System</h2>
               <p>Fast, modern restaurant order management for staff and managers.</p>
@@ -270,7 +270,7 @@ const LoginScreen = ({ onLogin, onBackToLanding }) => {
 
             <div className="auth-panel-header">
               <div className="brand-mini">
-                <img src="/gk-emblem.png" alt="G&K emblem" className="login-logo-sm" />
+                <img src="/youmi-emblem.png" alt="Youmi emblem" className="login-logo-sm" />
               </div>
               <h3>{isLogin ? 'Sign in' : 'Create account'}</h3>
             </div>

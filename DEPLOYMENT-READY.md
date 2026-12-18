@@ -4,7 +4,7 @@
 
 Your Supabase integration has been committed and pushed to:
 ```
-https://github.com/Fawksii0/posgk.git
+https://github.com/Fawksii0/youmi.git
 ```
 
 ### What Was Deployed
@@ -58,7 +58,7 @@ Netlify automatically builds and deploys when you push to GitHub.
 1. Go to [app.netlify.com](https://app.netlify.com)
 2. Sign in with GitHub (if not already)
 3. Click **"Add new site"** → **"Import an existing project"**
-4. Select **GitHub** → Find **"posgk"** repository
+4. Select **GitHub** → Find **"youmi"** repository
 5. Netlify auto-detects build settings:
    ```
    Build command:    npm run build
@@ -69,7 +69,7 @@ Netlify automatically builds and deploys when you push to GitHub.
 
 Your app goes live at a Netlify URL like:
 ```
-https://posgk-xyz.netlify.app
+https://youmi-xyz.netlify.app
 ```
 
 ### Option B: If Already Connected
@@ -117,10 +117,10 @@ Netlify now rebuilds with your Supabase credentials!
 
 After deployment completes:
 
-1. **Visit your Netlify URL**: `https://posgk-xyz.netlify.app`
+1. **Visit your Netlify URL**: `https://youmi-xyz.netlify.app`
 2. **Check sync status header**: Should show "Synced" (not "Local" or "Offline")
 3. **Try demo login**: 
-   - Email: `manager@gk.com`
+   - Email: `manager@youmi.com`
    - Password: `manager123`
 4. **Create test user**:
    - Sign up with new email/password
@@ -165,7 +165,7 @@ Your POS app is now live with:
 
 ## 📚 Reference Links
 
-- GitHub: https://github.com/Fawksii0/posgk
+- GitHub: https://github.com/Fawksii0/youmi
 - Supabase Dashboard: https://inpvplphywoirnyeybwg.supabase.co
 - Netlify: https://app.netlify.com
 - Setup Guide: [SUPABASE-SETUP.md](SUPABASE-SETUP.md)

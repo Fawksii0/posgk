@@ -19,12 +19,12 @@ const route = (method, path, handler, options = {}) => routes.push({
 route("GET", "/health", async (c) => {
   const started = Date.now();
   try {
-    await c.env.DB.setContext({ actorId: null, actorRole: "anonymous", branchId: "gk-food" });
+    await c.env.DB.setContext({ actorId: null, actorRole: "anonymous", branchId: "youmi-food" });
     const row = await first(c.env, "SELECT (SELECT COUNT(*) FROM branches WHERE active = 1) AS branches, (SELECT COUNT(*) FROM menu_items WHERE visible = 1) AS n");
     return {
       ok: true,
-      service: "gk-api",
-      host: c.env.GK_API_RUNTIME || "edge",
+      service: "youmi-api",
+      host: c.env.YOUMI_API_RUNTIME || "edge",
       database: "up",
       branches: Number(row?.branches) || 0,
       menuItems: Number(row?.n) || 0,
@@ -32,7 +32,7 @@ route("GET", "/health", async (c) => {
     };
   } catch {
     if (typeof c.env.DB.finish === "function") await c.env.DB.finish(false);
-    return { ok: false, service: "gk-api", host: c.env.GK_API_RUNTIME || "edge", database: "down", branches: 0, menuItems: 0, ms: Date.now() - started };
+    return { ok: false, service: "youmi-api", host: c.env.YOUMI_API_RUNTIME || "edge", database: "down", branches: 0, menuItems: 0, ms: Date.now() - started };
   }
 }, { public: true, branchScoped: false });
 route("GET", "/api/branches", async (c) => ({
@@ -150,7 +150,7 @@ route("POST", "/api/courier/orders/(?<id>[^/]+)/accept", orders.courierOfferAcce
 route("POST", "/api/courier/orders/(?<id>[^/]+)/refuse", orders.courierOfferRefuse, { body: true });
 route("POST", "/api/courier/orders/(?<id>[^/]+)/(?<step>arrived|picked-up|delivered)", orders.courierStep, { body: true });
 route("POST", "/api/internal/dispatch", async (c) => {
-  if (!c.env.DISPATCH_SECRET || !(await safeEqual(c.req.headers.get("X-GK-Cron-Secret") || "", c.env.DISPATCH_SECRET))) {
+  if (!c.env.DISPATCH_SECRET || !(await safeEqual(c.req.headers.get("X-Youmi-Cron-Secret") || "", c.env.DISPATCH_SECRET))) {
     throw new HttpError(401, "unauthorized", "Accès refusé.");
   }
   const branches = await all(c.env, "SELECT id FROM branches WHERE active = 1");
@@ -174,7 +174,7 @@ async function authorize(request, env, isPublic) {
     if (!supabaseUser?.id) throw new HttpError(401, "unauthorized", "Connexion requise.");
     authId = supabaseUser.id;
   }
-  await env.DB.setContext({ actorId: authId, actorRole: "anonymous", branchId: request.headers.get("X-GK-Branch") || null });
+  await env.DB.setContext({ actorId: authId, actorRole: "anonymous", branchId: request.headers.get("X-Youmi-Branch") || null });
   const user = payload
     ? await first(env, "SELECT * FROM users WHERE id = ?", payload.sub)
     : await first(env, "SELECT * FROM users WHERE auth_user_id = ?", authId);
@@ -196,7 +196,7 @@ async function activeBranch(env, id) {
 }
 
 async function selectBranch(request, env, user, branchScoped) {
-  const requested = request.headers.get("X-GK-Branch");
+  const requested = request.headers.get("X-Youmi-Branch");
   if (user && user.role !== "client" && user.role !== "admin" && user.role !== "owner") {
     if (!user.branch_id) throw new HttpError(403, "branch_unassigned", "Ce compte n'est associé à aucune succursale.");
     if (requested && requested !== user.branch_id) throw new HttpError(403, "branch_forbidden", "Accès à cette succursale refusé.");
@@ -212,7 +212,7 @@ async function selectBranch(request, env, user, branchScoped) {
     }
     return user?.branch_id || null;
   }
-  if (!requested) throw new HttpError(400, "branch_required", "Choisissez une succursale avec X-GK-Branch.");
+  if (!requested) throw new HttpError(400, "branch_required", "Choisissez une succursale avec X-Youmi-Branch.");
   const id = str(requested, { max: 80, min: 1, field: "Succursale" });
   const branch = await activeBranch(env, id);
   if (!branch) throw new HttpError(400, "invalid_branch", "Succursale inconnue ou inactive.");

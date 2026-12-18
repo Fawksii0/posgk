@@ -1,11 +1,11 @@
-// Builds one G&K app for Cloudflare Pages: node scripts/build-pages.mjs <GKMobile|GKAdmin|GKCuisine|GKCourier>
-// Output goes to gk-dist (never the POS "dist"). The app lands at the site root and the shared client at
-// /shared, so the apps' "../shared/gk-api.js" references still resolve.
+// Builds one Youmi app for Cloudflare Pages: node scripts/build-pages.mjs <YoumiMobile|YoumiAdmin|YoumiCuisine|YoumiCourier>
+// Output goes to youmi-dist (never the POS "dist"). The app lands at the site root and the shared client at
+// /shared, so the apps' "../shared/youmi-api.js" references still resolve.
 import { cpSync, rmSync, mkdirSync, writeFileSync, existsSync } from "node:fs";
 import { resolve, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 
-const apps = ["GKMobile", "GKAdmin", "GKCuisine", "GKCourier", "GKServeur", "GKMenu", "GKCaisse", "GKOps"];
+const apps = ["YoumiMobile", "YoumiAdmin", "YoumiCuisine", "YoumiCourier", "YoumiServeur", "YoumiMenu", "YoumiCaisse", "YoumiOps"];
 const app = process.argv[2];
 if (!apps.includes(app)) {
   console.error(`Usage: node scripts/build-pages.mjs <${apps.join("|")}>`);
@@ -13,15 +13,15 @@ if (!apps.includes(app)) {
 }
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
-const out = resolve(root, "gk-dist");
+const out = resolve(root, "youmi-dist");
 const wasmPolicy = " 'wasm-unsafe-eval'";
 if (!existsSync(resolve(root, app))) throw new Error(`${app} folder not found.`);
 
 rmSync(out, { recursive: true, force: true });
 cpSync(resolve(root, app), out, { recursive: true, filter: (src) => !/README\.md$/i.test(src) && !/[\\/]references([\\/]|$)/.test(src) && !/[\\/]_pf-[^\\/]+\.html$/i.test(src) });
-// GKMenu reads its dish photos from ./assets/menu on the deployed site; keep a single copy in GKMobile.
-if (app === "GKMenu") {
-  const menuAssets = resolve(root, "GKMobile", "assets", "menu");
+// YoumiMenu reads its dish photos from ./assets/menu on the deployed site; keep a single copy in YoumiMobile.
+if (app === "YoumiMenu") {
+  const menuAssets = resolve(root, "YoumiMobile", "assets", "menu");
   if (existsSync(menuAssets)) {
     mkdirSync(resolve(out, "assets"), { recursive: true });
     cpSync(menuAssets, resolve(out, "assets", "menu"), { recursive: true });
@@ -64,4 +64,4 @@ RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
 AddType application/manifest+json .webmanifest
 Options -Indexes
 `);
-console.log(`Built ${app} -> gk-dist`);
+console.log(`Built ${app} -> youmi-dist`);

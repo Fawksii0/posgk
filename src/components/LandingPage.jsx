@@ -5,7 +5,7 @@ const LandingPage = ({ onGetStarted, onLogin }) => {
     <div className="landing-page">
       <header className="landing-header glass-card">
         <div className="landing-brand">
-          <img src="/gk-emblem.png" alt="G&K emblem" className="landing-logo" />
+          <img src="/youmi-emblem.png" alt="Youmi emblem" className="landing-logo" />
           <div>
             <div className="landing-brand-title">Spark</div>
             <div className="landing-brand-subtitle">Restaurant Management</div>

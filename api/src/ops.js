@@ -24,7 +24,7 @@ function needOps(c) {
 function processInfo(env) {
   const mem = typeof process !== "undefined" && typeof process.memoryUsage === "function" ? process.memoryUsage() : null;
   return {
-    runtime: env.GK_API_RUNTIME || "edge",
+    runtime: env.YOUMI_API_RUNTIME || "edge",
     node: typeof process !== "undefined" ? process.version : null,
     pid: typeof process !== "undefined" ? process.pid : null,
     uptimeMs: Date.now() - STARTED,
@@ -32,12 +32,12 @@ function processInfo(env) {
     machine: typeof process !== "undefined" ? (process.env.FLY_MACHINE_ID || null) : null,
     rssMb: mem ? Math.round(mem.rss / 1048576) : null,
     heapMb: mem ? Math.round(mem.heapUsed / 1048576) : null,
-    bounceable: String(env.GK_API_RUNTIME || "").startsWith("fly-") || env.GK_API_RUNTIME === "node"
+    bounceable: String(env.YOUMI_API_RUNTIME || "").startsWith("fly-") || env.YOUMI_API_RUNTIME === "node"
   };
 }
 
 async function bindBranch(c) {
-  const branchId = c.branchId || c.user?.branch_id || "gk-food";
+  const branchId = c.branchId || c.user?.branch_id || "youmi-food";
   await c.env.DB.setContext({ actorId: c.user.id, actorRole: c.user.role, branchId });
   return branchId;
 }

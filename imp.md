@@ -8,7 +8,7 @@ Expanding the Admin (Cashier) capabilities to configure menu items, table quanti
 - Move `menuItems` and `tablesCount` from static imports in `mockData.js` into active State in `App.jsx` with persistent `localStorage` synchronization.
 - Provide props `menuItems` and `tablesCount` to `WaiterInterface` and `CashierDashboard`.
 
-### [MODIFY] [App.jsx](file:///c:/Users/admin/Desktop/POSGK/src/App.jsx)
+### [MODIFY] [App.jsx](file:///c:/Users/admin/Desktop/YOUMI/src/App.jsx)
 - Set up state for `menuItems` (defaulting to mock list) and `tablesCount` (defaulting to 12).
 - Count the number of completed/active orders taken by each waiter dynamically by analyzing the `orders` array, or storing an order count per waiter. (Doing it dynamically by matching `order.waiterName` is extremely robust and avoids manual sync errors!)
 - Add state setters:
@@ -16,12 +16,12 @@ Expanding the Admin (Cashier) capabilities to configure menu items, table quanti
   - `saveTablesCount(newCount)`
   - `saveWaiters(newWaiters)`
 
-### [MODIFY] [WaiterInterface.jsx](file:///c:/Users/admin/Desktop/POSGK/src/components/WaiterInterface.jsx)
+### [MODIFY] [WaiterInterface.jsx](file:///c:/Users/admin/Desktop/YOUMI/src/components/WaiterInterface.jsx)
 - Accept `tablesCount` and `menuItems` as props.
 - Generate the table selection map dynamically based on `tablesCount`.
 - Use the active `menuItems` array passed from props.
 
-### [MODIFY] [CashierDashboard.jsx](file:///c:/Users/admin/Desktop/POSGK/src/components/CashierDashboard.jsx)
+### [MODIFY] [CashierDashboard.jsx](file:///c:/Users/admin/Desktop/YOUMI/src/components/CashierDashboard.jsx)
 - Expand sub-tabs to include:
   1.  **Live Orders** (with revenue stats)
   2.  **Menu Builder** (Add, Edit, Delete items; change prices/descriptions)

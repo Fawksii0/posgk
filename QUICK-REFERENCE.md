@@ -1,4 +1,4 @@
-# POSGK - Quick Reference Card
+# YOUMI - Quick Reference Card
 
 ## 🚀 Deploy in 60 Seconds
 
@@ -112,7 +112,7 @@ npm preview
 | BETA-TESTING-GUIDE.md | Testing procedures | 3000+ words |
 | DEPLOYMENT-CONFIG.md | Platform setup | 2000+ words |
 | DEPLOYMENT-SUMMARY.md | This summary | 4000+ words |
-| TO DO POSGK.md | Feature status | Updated |
+| TO DO YOUMI.md | Feature status | Updated |
 
 ---
 

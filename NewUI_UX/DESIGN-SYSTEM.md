@@ -1,4 +1,4 @@
-# POSGK Design System 🎨
+# YOUMI Design System 🎨
 
 ## Color Palette
 

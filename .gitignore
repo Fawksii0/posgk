@@ -30,8 +30,8 @@ dist-ssr
 .env*
 !.env.example
 
-gk-dist
+youmi-dist
 .tools
-GKMobile/assets/_devpack/
+YoumiMobile/assets/_devpack/
 demo-accounts.txt
 /BackupV1/
