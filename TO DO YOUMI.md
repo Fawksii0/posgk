@@ -99,3 +99,18 @@ npm run lint          # Check code quality
 - **Release Date:** May 29, 2026
 - **Type:** Beta Testing Phase
 - **Next Phase:** Production Release (after successful beta)
+
+---
+
+## Youmi rename — skipped / follow-ups
+
+- [ ] **New Youmi domains**: replace kept `gkfood.store` subdomains, emails and links, `gk-api-paris.fly.dev`, Ops overline `OPS.GKFOOD.STORE`, Landing links and `_headers` CSP once domains are live
+- [ ] **Production DB migration**: rename live role, settings, functions, auth metadata and branch ids from `gk_*` / `gk_role` / `gk-food` to `youmi_*` / `youmi_role` / `youmi-food`
+- [ ] **API deploy**: update Fly env secrets (`YOUMI_*`), redeploy Supabase function as `youmi-api`; deploy API before frontends
+- [ ] **Cloudflare Pages**: recreate/relink `youmi-*` and `youmifood-*` projects; reattach custom routes after DNS
+- [ ] **Remote/workspace names**: rename GitHub repo `posgk` and local folder `POSGKAPP`
+- [ ] **Paused untracked experiments**: rename/clean `GKApp/`, `GKAndroid/`, `GKIOS/`; review `BackupV1/`, `brag-output/`, `.expo/`
+- [ ] **Live deployment verification**: browser/API smoke test after backend + frontend cutover
+- [ ] **Youmi brand assets**: replace placeholder emblem/logo artwork when supplied
+- [ ] **Staff redesigns**: YoumiAdmin (density, collapse accents, ⌘K), then YoumiMenu (editorial, full-bleed photos)
+- [ ] **Native/device checks**: confirm iOS zoom fix on device; native Expo push (APNs creds, EAS build)
