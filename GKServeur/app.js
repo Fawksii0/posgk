@@ -231,8 +231,8 @@
     header.innerHTML = `<img class="brand-mark" src="./assets/emblem-reference.png" alt="" width="44" height="44">
       <div class="header-copy"><small>${esc(state.session.label)} · ${esc(state.session.branchName || "G&K Food")}</small><strong>${esc(state.session.name)}</strong></div>
       <div class="header-actions">
-        <a class="icon-button" href="https://menu.gkfood.store/print.html" target="_blank" rel="noopener" aria-label="QR tables">QR</a>
-        <button class="icon-button ${unread ? "warn" : ""}" type="button" data-action="notifs" aria-label="Notifications">${icon("bell")}${unread ? ` ${unread}` : ""}</button>
+        <a class="icon-button" href="https://menu.gkfood.store/print.html" target="_blank" rel="noopener" aria-label="QR tables">${icon("qr")}</a>
+        <button class="icon-button ${unread ? "warn" : ""}" type="button" data-action="notifs" aria-label="Notifications">${icon("bell")}${unread ? `<b class="icon-count">${unread}</b>` : ""}</button>
         <button class="icon-button ${typeof GKPrinter !== "undefined" && GKPrinter.connected() ? "ok" : ""}" type="button" data-action="printer-connect" aria-label="Imprimante">${icon("printer")}</button>
         <button class="icon-button" type="button" data-action="sound" aria-label="Son">${icon(state.prefs.sound ? "volume" : "volumeOff")}</button>
         <button class="icon-button" type="button" data-action="logout" aria-label="Déconnexion">${icon("logout")}</button>
@@ -290,12 +290,12 @@
       <div class="ticket-head"><strong>Table ${esc(order.tableNo)}</strong>
         <span class="ticket-head-end">${sheet ? `<span class="ticket-print">
           <button class="icon-button" type="button" data-action="print-original" data-id="${esc(order.id)}" aria-label="Ticket">${icon("printer")}</button>
-          <button class="icon-button" type="button" data-action="print-duplicata" data-id="${esc(order.id)}" aria-label="Duplicata">D</button>
+          <button class="icon-button" type="button" data-action="print-duplicata" data-id="${esc(order.id)}" aria-label="Duplicata">${icon("copy")}</button>
         </span>` : ""}<span class="pill ${order.status}">${esc(STATUS_LABELS[order.status] || order.status)}</span></span></div>
       <div class="meta"><span>#${esc(order.seq || order.id)}</span><span>${icon("clock")} ${clock(order.createdAt)}</span>${order.acceptedAt ? `<span>Acceptée ${clock(order.acceptedAt)}</span>` : ""}</div>
       <ul class="lines">${lines}</ul>
       ${order.note ? `<p class="note">${icon("alert")}${esc(order.note)}</p>` : ""}
-      ${sheet ? "" : `<div class="btn-row"><button class="outline-button" data-action="print-original" data-id="${esc(order.id)}">${icon("printer")}Ticket</button><button class="outline-button" data-action="print-duplicata" data-id="${esc(order.id)}">Duplicata</button></div>`}
+      ${sheet ? "" : `<div class="btn-row print-row"><button class="outline-button" data-action="print-original" data-id="${esc(order.id)}">${icon("printer")}Ticket</button><button class="outline-button" data-action="print-duplicata" data-id="${esc(order.id)}">${icon("copy")}Duplicata</button></div>`}
       <div class="ticket-total"><span>Total</span><span>${money(order.total)}</span></div>
       ${actions}
     </article>`;
@@ -337,13 +337,13 @@
     const seats = rows.map(row => `<div class="floor-row n${row.length}">${row.map(n => {
       const seat = tableState(n);
       const total = tableTotal(n);
-      const sub = total ? money(total) : seat.label;
+      const sub = total ? money(total) : seat.kind === "free" ? "" : seat.label;
       return `<button class="seat ${seat.kind}" type="button" data-table="${n}" aria-label="Table ${n}, ${seat.label}">
         <b>${n}</b><small>${esc(sub)}</small>
       </button>`;
     }).join("")}</div>`).join("");
     const busy = numbers.filter(n => tableState(n).kind !== "free").length;
-    return `<div class="floor-legend"><span class="dot call"></span>Appel<span class="dot pending"></span>Nouvelle<span class="dot prep"></span>En cours<span class="dot ready"></span>Prête<span class="dot served"></span>Servie<span class="dot free"></span>Libre · ${busy} occupée${busy > 1 ? "s" : ""}</div>
+    return `<div class="floor-legend">${[["call", "Appel"], ["pending", "Nouvelle"], ["prep", "En cours"], ["ready", "Prête"], ["served", "Servie"]].map(([kind, label]) => `<span class="lg"><span class="dot ${kind}"></span>${label}</span>`).join("")}<span class="lg free"><span class="dot free"></span>Libre · ${busy} occupée${busy > 1 ? "s" : ""}</span></div>
       <div class="floor">${seats}</div>`;
   }
 
